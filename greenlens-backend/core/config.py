@@ -27,9 +27,12 @@ MOORCHEH_BASE_URL = "https://api.moorcheh.ai/v1"
 
 # ── Frontend CORS ─────────────────────────────────────────────────────
 ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://your-frontend-name.onrender.com",
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000"
+    ).split(",")
+    if origin.strip()
 ]
 
 # ── Provincial grid emission factors (gCO2e per kWh) ──────────────────
